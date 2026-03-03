@@ -1,0 +1,31 @@
+task_id,task_name,phase,zone,start_date,end_date,planned_duration_days,skill_required,team_name,workers_required,workers_available,equipment_type,equipment_units_required,equipment_units_available,equipment_shared_with_task,predecessors,successors,priority,weather_sensitive,indoor_outdoor,cost_estimate_lakhs,penalty_per_day_lakhs,progress_percent,task_status,notes
+T01,Site Mobilization & Fencing,Civil,Zone-A,2026-03-10,2026-03-16,6,General Labor,Team Alpha,10,10,Excavator,1,1,,,"T02,T03",High,true,Outdoor,8.5,0.5,100,Completed,Site cleared and fencing installed
+T02,Topographic Survey & Soil Testing,Civil,Zone-A,2026-03-14,2026-03-18,4,Surveying,Team Bravo,5,5,Survey Equipment,2,2,,T01,T04,Medium,true,Outdoor,5.2,0.3,80,In Progress,"Zone-A survey complete, Zone-B pending"
+T03,Excavation for Main Plant,Civil,Zone-A,2026-03-15,2026-03-27,12,Civil Engineering,Team Alpha,20,14,Excavator,3,2,T06,T01,"T04,T05",Critical,true,Outdoor,22.0,1.5,0,Not Started,Heavy earthwork — monsoon risk
+T04,Foundation Piling - Zone A,Civil,Zone-A,2026-03-25,2026-04-06,12,Civil Engineering,Team Alpha,14,8,Crane,2,1,T06,"T02,T03",T07,Critical,true,Outdoor,18.5,1.2,0,Not Started,Awaiting excavation sign-off
+T05,Foundation Piling - Zone B,Civil,Zone-B,2026-03-28,2026-04-10,13,Civil Engineering,Team Charlie,14,12,Crane,2,2,,T03,T08,High,true,Outdoor,19.0,1.2,0,Not Started,
+T06,Rebar Fabrication & Procurement,Civil,Zone-A,2026-03-18,2026-03-30,12,Welding,Team Delta,8,8,Crane,1,1,T04,T01,T07,Medium,false,Indoor,12.0,0.6,30,In Progress,Steel delivery delayed by 2 days
+T07,Rebar Placement - Foundation,Civil,Zone-A,2026-04-02,2026-04-14,12,Civil Engineering,Team Alpha,15,15,Crane,1,1,,"T04,T06",T09,High,false,Outdoor,14.0,0.8,0,Not Started,
+T08,Concreting - Main Slab Zone B,Civil,Zone-B,2026-04-08,2026-04-15,7,Civil Engineering,Team Charlie,25,20,Concrete Pump,2,2,,T05,T10,High,true,Outdoor,28.0,1.8,0,Blocked,Awaiting Zone-B piling completion and material delivery
+T09,Structural Steel Erection,MEP,Zone-A,2026-04-10,2026-04-24,14,Welding,Team Delta,18,12,Crane,2,1,T11,T07,"T12,T13",Critical,false,Outdoor,35.0,2.0,0,Not Started,Steel procurement confirmed
+T10,Curing & Waterproofing - Zone B,MEP,Zone-B,2026-04-14,2026-04-22,8,Civil Engineering,Team Charlie,6,6,Scaffolding,4,4,,T08,T14,Medium,false,Both,7.5,0.4,0,Not Started,
+T11,Roof Truss Assembly,MEP,Zone-A,2026-04-15,2026-04-28,13,Welding,Team Delta,12,10,Crane,1,1,T09,T09,T15,High,true,Outdoor,16.0,0.9,0,Not Started,
+T12,HVAC Ductwork Fabrication,MEP,Zone-A,2026-04-18,2026-05-02,14,HVAC,Team Echo,10,10,Welding Rig,3,3,,T09,T16,Medium,false,Indoor,11.0,0.5,0,Not Started,
+T13,Piping Layout - Process Area,MEP,Zone-C,2026-04-20,2026-05-08,18,Welding,Team Delta,16,12,Welding Rig,4,3,T17,T09,"T17,T18",Critical,false,Both,24.0,1.4,0,Not Started,Long lead item — pipe spools on order
+T14,Wall Cladding - North/South,MEP,Zone-B,2026-04-22,2026-05-04,12,General Labor,Team Bravo,10,10,Scaffolding,6,5,,T10,T19,Medium,true,Outdoor,9.5,0.5,0,Not Started,
+T15,Roofing & Sealing,MEP,Zone-A,2026-04-28,2026-05-08,10,General Labor,Team Bravo,12,12,Scaffolding,4,4,,T11,T20,Medium,true,Outdoor,13.0,0.7,0,Not Started,
+T16,HVAC System Installation,Electrical,Zone-A,2026-05-02,2026-05-14,12,HVAC,Team Echo,12,10,Welding Rig,2,2,,T12,T22,High,false,Indoor,18.0,1.0,0,Not Started,
+T17,Welding & Joint Testing,Electrical,Zone-C,2026-05-05,2026-05-18,13,Welding,Team Delta,20,15,Welding Rig,5,3,T13,T13,T21,Critical,false,Indoor,15.0,1.1,0,Not Started,NDT testing required post-welding
+T18,Valve & Fitting Assembly,Electrical,Zone-C,2026-05-06,2026-05-15,9,Welding,Team Foxtrot,8,8,Hand Tools,8,8,,T13,T21,Medium,false,Indoor,6.5,0.4,0,Not Started,
+T19,Main Substation Equipment,Electrical,Zone-B,2026-05-04,2026-05-16,12,Electrical,Team Golf,15,15,Crane,1,1,,T14,T23,High,false,Indoor,32.0,1.8,0,Not Started,Transformer delivery confirmed for May 4
+T20,Cable Trenching & Laying,Electrical,Zone-A,2026-05-08,2026-05-22,14,Electrical,Team Golf,18,14,Excavator,2,2,,T15,T23,High,true,Outdoor,14.5,0.8,0,Not Started,
+T21,Hydrostatic Pressure Testing,Electrical,Zone-C,2026-05-16,2026-05-22,6,Welding,Team Foxtrot,10,10,Pressure Testing Kit,2,2,,"T17,T18",T25,Critical,false,Indoor,5.0,0.8,0,Not Started,Safety-critical — requires 3rd-party inspection
+T22,Fire Alarm & Detection System,Electrical,Zone-A,2026-05-12,2026-05-22,10,Electrical,Team Golf,8,8,Hand Tools,8,8,,T16,T26,High,false,Indoor,10.0,0.6,0,Not Started,
+T23,Power Cable Laying & Termination,Electrical,Zone-B,2026-05-18,2026-05-30,12,Electrical,Team Golf,22,15,Cable Drum Trailer,3,2,,"T19,T20",T26,Critical,false,Both,20.0,1.3,0,Blocked,Waiting for substation commissioning and cable trench readiness
+T24,Insulation & Painting,Commissioning,Zone-C,2026-05-20,2026-06-02,13,General Labor,Team Bravo,10,10,Scaffolding,6,6,,T21,T27,Low,false,Both,8.0,0.3,0,Not Started,
+T25,SCADA / PLC Programming,Commissioning,Zone-A,2026-05-22,2026-06-08,17,Electrical,Team Hotel,6,6,PLC Hardware,3,3,,T21,T28,High,false,Indoor,12.0,0.9,0,Not Started,
+T26,Electrical Commissioning & Testing,Commissioning,Zone-B,2026-05-28,2026-06-08,11,Electrical,Team Golf,14,14,Testing Equipment,4,4,,"T22,T23",T28,Critical,false,Indoor,15.0,1.5,0,Not Started,
+T27,Cold Commissioning - Pumps & Piping,Commissioning,Zone-C,2026-06-01,2026-06-10,9,HVAC,Team Echo,15,12,Pressure Testing Kit,2,2,,T24,T29,High,false,Indoor,10.0,0.8,0,Not Started,
+T28,Hot Commissioning - Line A,Commissioning,Zone-A,2026-06-06,2026-06-16,10,HVAC,Team Echo,20,15,Process Equipment,2,2,,"T25,T26",T30,Critical,false,Indoor,25.0,2.0,0,Not Started,Final integration test
+T29,Safety Audit & Compliance Review,Commissioning,Zone-C,2026-06-10,2026-06-17,7,General Labor,Team Hotel,5,5,Testing Equipment,2,2,,T27,T30,Critical,false,Both,6.0,1.0,0,Not Started,3rd party safety auditor booked
+T30,Final Project Handover,Commissioning,Zone-A,2026-06-15,2026-06-20,5,General Labor,Team Alpha,10,10,Hand Tools,10,10,,"T28,T29",,Critical,false,Both,5.0,2.0,0,Not Started,Client handover ceremony scheduled
